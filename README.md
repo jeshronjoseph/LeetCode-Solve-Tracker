@@ -2,7 +2,7 @@
 
 A Chrome and Edge extension that counts the unique LeetCode problems you got **Accepted** on between any two dates.
 
-![Date selection](screenshots/calendar.png)
+<img src="screenshots/calendar.png" alt="Date selection" width="320">
 
 ## Features
 
@@ -45,7 +45,7 @@ After any change, click the reload icon on the extension and refresh LeetCode.
 3. Pick the **From** and **To** dates.
 4. Click **Count Unique Solved**.
 
-![Results](screenshots/results.png)
+<img src="screenshots/results.png" alt="Results" width="320">
 
 ## How it works
 
