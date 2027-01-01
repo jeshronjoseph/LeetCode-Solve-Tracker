@@ -65,9 +65,12 @@ The extension talks only to LeetCode. It stores your two selected dates in your 
 | Problem | Fix |
 |---|---|
 | Icon does not appear | Check `matches` in `manifest.json`, reload the extension, refresh the page |
-| "No data. Are you logged in?" | Log in to LeetCode and try again |
 | HTTP 403 or 429 | Wait a few minutes, then retry |
 
 ## Disclaimer
 
 This is an unofficial project, not affiliated with LeetCode. It may stop working if LeetCode changes its API.
+
+## License
+
+Released under the [MIT License](LICENSE).
