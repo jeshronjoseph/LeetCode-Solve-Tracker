@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icons/icon128.png" alt="LeetCode Solve Tracker icon" width="96">
+</p>
+
 # LeetCode Solve Tracker
 
 A Chrome and Edge extension that counts the unique LeetCode problems you got **Accepted** on between any two dates.
