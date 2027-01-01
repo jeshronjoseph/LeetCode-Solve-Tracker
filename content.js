@@ -290,8 +290,9 @@
 
     const json = await res.json();
     const data = json.data?.submissionList;
-    if (json.errors || !data) {
-      throw new Error(json.errors?.[0]?.message || 'No data. Are you logged in?');
+    if (json.errors) throw new Error(json.errors[0].message);
+    if (!data?.submissions) {
+      throw new Error('You are not logged in. Kindly log in and try again.');
     }
     return data;
   }
@@ -345,7 +346,7 @@
     try {
       showResults(await findSolved(startTs, endTs, showLoading()));
     } catch (err) {
-      showError(`Error: ${err.message}`);
+      showError(err.message);
       console.error(err);
     } finally {
       runButton.disabled = false;
