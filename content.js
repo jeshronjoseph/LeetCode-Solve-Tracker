@@ -200,6 +200,19 @@
     return select;
   }
 
+    function changeMonth(year, month) {
+    const today = new Date();
+    const [day] = activeInput.value.split('-').map(Number);
+    viewYear = year;
+    viewMonth = year === today.getFullYear() ? Math.min(month, today.getMonth()) : month;
+
+    const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const date = new Date(viewYear, viewMonth, Math.min(day, lastDay));
+    activeInput.value = toDateValue(date > today ? today : date);
+    activeInput.dispatchEvent(new Event('change'));
+    renderCalendar();
+  }
+
   function renderCalendar() {
     const today = new Date();
     const isCurrentYear = viewYear === today.getFullYear();
@@ -213,8 +226,8 @@
     const nav = document.createElement('div');
     nav.className = 'nav';
     nav.append(
-      createSelect(months, viewMonth, (month) => { viewMonth = month; renderCalendar(); }),
-      createSelect(years, viewYear, (year) => { viewYear = year; renderCalendar(); })
+      createSelect(months, viewMonth, (month) => changeMonth(viewYear, month)),
+      createSelect(years, viewYear, (year) => changeMonth(year, viewMonth))
     );
 
     const grid = document.createElement('div');
