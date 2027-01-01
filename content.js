@@ -200,17 +200,17 @@
     return select;
   }
 
-    function changeMonth(year, month) {
-    const today = new Date();
-    const [day] = activeInput.value.split('-').map(Number);
-    viewYear = year;
-    viewMonth = year === today.getFullYear() ? Math.min(month, today.getMonth()) : month;
+  function changeMonth(year, month) {
+  const today = new Date();
+  const [day] = activeInput.value.split('-').map(Number);
+  viewYear = year;
+  viewMonth = year === today.getFullYear() ? Math.min(month, today.getMonth()) : month;
 
-    const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
-    const date = new Date(viewYear, viewMonth, Math.min(day, lastDay));
-    activeInput.value = toDateValue(date > today ? today : date);
-    activeInput.dispatchEvent(new Event('change'));
-    renderCalendar();
+  const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const date = new Date(viewYear, viewMonth, Math.min(day, lastDay));
+  activeInput.value = toDateValue(date > today ? today : date);
+  activeInput.dispatchEvent(new Event('change'));
+  renderCalendar();
   }
 
   function renderCalendar() {
