@@ -347,7 +347,6 @@
       showResults(await findSolved(startTs, endTs, showLoading()));
     } catch (err) {
       showError(err.message);
-      console.error(err);
     } finally {
       runButton.disabled = false;
     }
